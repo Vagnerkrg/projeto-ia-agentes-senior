@@ -3,9 +3,9 @@ services:
     image: postgres:15-alpine
     restart: always
     environment:
-      - POSTGRES_USER=n8n_admin
-      - POSTGRES_PASSWORD=senha_secreta_petshop
-      - POSTGRES_DB=petshop_db
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=${POSTGRES_DB}
     ports:
       - "5434:5432"
     volumes:
@@ -44,7 +44,7 @@ services:
       - AUTHENTICATION_API_KEY=chave_mestra_segura
       - DATABASE_ENABLED=true
       - DATABASE_PROVIDER=postgresql
-      - DATABASE_CONNECTION_URI=postgresql://n8n_admin:senha_secreta_petshop@postgres:5432/petshop_db?sslmode=disable
+      - DATABASE_CONNECTION_URI=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?sslmode=disable
     volumes:
       - evolution_instances:/evolution/instances
     depends_on:
